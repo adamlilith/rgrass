@@ -7,22 +7,21 @@ location. The function initializes environment variables used by GRASS,
 the .gisrc used by GRASS for further environment variables, and a
 temporary location.
 
-On Windows, if OSGeo4W GRASS is being used, the R session must be
-started in the OSGeo4W shell. If not, the non-standard placing of files
-and of environment variables confuses the function. If
-`toupper(gisBase)` contains "OSGEO4W64/APPS/GRASS" or
-"OSGEO4W/APPS/GRASS" (and after converting "\\ to "/"), but the
-environment variable `OSGEO4W_ROOT` is not defined, `initGRASS()` will
-exit with an error before confusion leads to further errors. For further
-details, see <https://github.com/osgeo/rgrass/issues/16> and
-<https://github.com/osgeo/rgrass/issues/16>.
-
-The same restriction applies to use of GRASS with QGIS Windows
-standalone installations, which may be used with `initGRASS` only if the
-R session is started from the OSGeo4W shell shipped as part of the
-standalone installer (see <https://github.com/osgeo/rgrass/issues/87>).
-The function will exit with an error if R was not started from the QGIS
-OSGeo4W shell before confusion leads to further errors.
+On Windows, GRASS installed with OSGeo4W or with the QGIS standalone
+installer can be used from any R session, such as R in RStudio; R does
+not need to be started from the OSGeo4W shell. If `gisBase` is in such
+an installation (`<root>/apps/grass/grassXY`, with
+`<root>/bin/o4w_env.bat`) and the environment variable `OSGEO4W_ROOT` is
+not set, `initGRASS()` runs `o4w_env.bat` and the GRASS `etc/env.bat`,
+as the OSGeo4W shell and the GRASS start-up batch file do, and copies
+the resulting environment variables into the R session. `PATH` is not
+replaced: the directories inside the installation are put in front of
+the existing entries. These variables include `PROJ_DATA`, which may
+affect other packages that use PROJ, such as sf and terra, in the same R
+session. If `OSGEO4W_ROOT` is already set, for example because R was
+started from the OSGeo4W shell, the environment is used as it is. For
+background, see <https://github.com/osgeo/rgrass/issues/16> and
+<https://github.com/osgeo/rgrass/issues/87>.
 
 The locking functions are used internally, but are exposed for
 experienced R/GRASS scripters needing to use the GRASS module "g.mapset"
@@ -90,8 +89,9 @@ remove_GISRC()
 
 - addon_base:
 
-  if missing, assumed to be "\$HOME/.grass7/addons" on Unix-like
-  platforms, on MS Windows "\\ and checked for existence.
+  if missing, assumed to be "\$HOME/.grassN/addons" on Linux and other
+  Unix-like platforms, "\$HOME/Library/GRASS/N.M/Addons" on macOS, and
+  "\\ GRASS version; checked for existence.
 
 - location:
 
@@ -208,10 +208,10 @@ if (run) {
 #>    0%   3%   6%  10%  13%  16%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%
 #> SpatRaster read into GRASS using r.in.gdal from file
 #>  +----------------------------------------------------------------------------+
-#>  | Map:      elev                           Date: Sat Dec 19 03:55:10 2026    |
-#>  | Mapset:   file1fa976c140d5               Login of Creator: runner          |
-#>  | Location: file1fa9777962e6                                                 |
-#>  | DataBase: /tmp/grass7-runner-8099/Rtmp1Qtcb9                               |
+#>  | Map:      elev                           Date: Sat Dec 19 06:34:07 2026    |
+#>  | Mapset:   file20465c5618d2               Login of Creator: runner          |
+#>  | Location: file2046450b16ab                                                 |
+#>  | DataBase: /tmp/grass7-runner-8257/RtmpOz0spX                               |
 #>  | Title:                                                                     |
 #>  | Timestamp: none                                                            |
 #>  |----------------------------------------------------------------------------|
@@ -261,21 +261,21 @@ if (run) {
 #> Exporting raster data to RRASTER format...
 #>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%
 #> r.out.gdal complete. File
-#> </tmp/grass7-runner-8099/Rtmp1Qtcb9/file1fa9380c2063.grd> created.
+#> </tmp/grass7-runner-8257/RtmpOz0spX/file20461eb18cc0.grd> created.
 #> Checking GDAL data type and nodata value...
 #>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%
 #> Using GDAL data type <Float32>
 #> Exporting raster data to RRASTER format...
 #>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%
 #> r.out.gdal complete. File
-#> </tmp/grass7-runner-8099/Rtmp1Qtcb9/file1fa913e660de.grd> created.
+#> </tmp/grass7-runner-8257/RtmpOz0spX/file204612afabfa.grd> created.
 #> Checking GDAL data type and nodata value...
 #>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%
 #> Using GDAL data type <Float32>
 #> Exporting raster data to RRASTER format...
 #>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%
 #> r.out.gdal complete. File
-#> </tmp/grass7-runner-8099/Rtmp1Qtcb9/file1fa96a236d67.grd> created.
+#> </tmp/grass7-runner-8257/RtmpOz0spX/file20467dec9966.grd> created.
 
 
 # Restore the original GRASS session

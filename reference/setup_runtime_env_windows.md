@@ -1,6 +1,11 @@
 # Set Windows runtime environment variables for GRASS GIS
 
-Set Windows runtime environment variables for GRASS GIS
+When R was not started from an OSGeo4W shell but `gisBase` is inside an
+OSGeo4W or QGIS installation, the environment of that shell is set up
+first with
+[`read_osgeo4w_env()`](https://osgeo.github.io/rgrass/reference/read_osgeo4w_env.md)
+and
+[`apply_osgeo4w_env()`](https://osgeo.github.io/rgrass/reference/apply_osgeo4w_env.md).
 
 ## Usage
 

@@ -4,21 +4,21 @@ most users will use initGRASS in throwaway locations, to use GRASS
 modules  on R objects without the need to define and populate a location. The
 function initializes environment variables used by GRASS, the .gisrc used by
 GRASS for further environment variables, and a temporary location.
-On Windows, if OSGeo4W GRASS is being used, the R session must be started in
-the OSGeo4W shell. If not, the non-standard placing of files and of
-environment variables confuses the function. If toupper(gisBase)
-contains "OSGEO4W64/APPS/GRASS" or "OSGEO4W/APPS/GRASS" (and
-after converting "\" to "/"), but the environment variable
-OSGEO4W_ROOT is not defined, initGRASS() will exit with an
-error before confusion leads to further errors. For further details, see
+On Windows, GRASS installed with OSGeo4W or with the QGIS standalone
+installer can be used from any R session, such as R in RStudio; R does not
+need to be started from the OSGeo4W shell. If gisBase is in such an
+installation (&amp;lt;root&amp;gt;/apps/grass/grassXY, with &amp;lt;root&amp;gt;/bin/o4w_env.bat)
+and the environment variable OSGEO4W_ROOT is not set, initGRASS() runs
+o4w_env.bat and the GRASS etc/env.bat, as the OSGeo4W shell and the
+GRASS start-up batch file do, and copies the resulting environment
+variables into the R session. PATH is not replaced: the directories inside
+the installation are put in front of the existing entries. These variables
+include PROJ_DATA, which may affect other packages that use PROJ, such as
+sf and terra, in the same R session. If OSGEO4W_ROOT is
+already set, for example because R was started from the OSGeo4W shell, the
+environment is used as it is. For background, see
 https://github.com/osgeo/rgrass/issues/16 and
-https://github.com/osgeo/rgrass/issues/16.
-The same restriction applies to use of GRASS with QGIS Windows standalone
-installations, which may be used with initGRASS only if the R session
-is started from the OSGeo4W shell shipped as part of the standalone installer
-(see https://github.com/osgeo/rgrass/issues/87). The function will
-exit with an error if R was not started from the QGIS OSGeo4W shell before
-confusion leads to further errors.
+https://github.com/osgeo/rgrass/issues/87.
 The locking functions are used internally, but are exposed for experienced
 R/GRASS scripters needing to use the GRASS module "g.mapset" through
 initGRASS in an existing GRASS location. In particular,
@@ -31,21 +31,21 @@ most users will use initGRASS in throwaway locations, to use GRASS
 modules  on R objects without the need to define and populate a location. The
 function initializes environment variables used by GRASS, the .gisrc used by
 GRASS for further environment variables, and a temporary location.
-On Windows, if OSGeo4W GRASS is being used, the R session must be started in
-the OSGeo4W shell. If not, the non-standard placing of files and of
-environment variables confuses the function. If toupper(gisBase)
-contains "OSGEO4W64/APPS/GRASS" or "OSGEO4W/APPS/GRASS" (and
-after converting "\" to "/"), but the environment variable
-OSGEO4W_ROOT is not defined, initGRASS() will exit with an
-error before confusion leads to further errors. For further details, see
+On Windows, GRASS installed with OSGeo4W or with the QGIS standalone
+installer can be used from any R session, such as R in RStudio; R does not
+need to be started from the OSGeo4W shell. If gisBase is in such an
+installation (&amp;lt;root&amp;gt;/apps/grass/grassXY, with &amp;lt;root&amp;gt;/bin/o4w_env.bat)
+and the environment variable OSGEO4W_ROOT is not set, initGRASS() runs
+o4w_env.bat and the GRASS etc/env.bat, as the OSGeo4W shell and the
+GRASS start-up batch file do, and copies the resulting environment
+variables into the R session. PATH is not replaced: the directories inside
+the installation are put in front of the existing entries. These variables
+include PROJ_DATA, which may affect other packages that use PROJ, such as
+sf and terra, in the same R session. If OSGEO4W_ROOT is
+already set, for example because R was started from the OSGeo4W shell, the
+environment is used as it is. For background, see
 https://github.com/osgeo/rgrass/issues/16 and
-https://github.com/osgeo/rgrass/issues/16.
-The same restriction applies to use of GRASS with QGIS Windows standalone
-installations, which may be used with initGRASS only if the R session
-is started from the OSGeo4W shell shipped as part of the standalone installer
-(see https://github.com/osgeo/rgrass/issues/87). The function will
-exit with an error if R was not started from the QGIS OSGeo4W shell before
-confusion leads to further errors.
+https://github.com/osgeo/rgrass/issues/87.
 The locking functions are used internally, but are exposed for experienced
 R/GRASS scripters needing to use the GRASS module "g.mapset" through
 initGRASS in an existing GRASS location. In particular,
@@ -98,21 +98,21 @@ most users will use <code>initGRASS</code> in throwaway locations, to use GRASS
 modules  on R objects without the need to define and populate a location. The
 function initializes environment variables used by GRASS, the .gisrc used by
 GRASS for further environment variables, and a temporary location.</p>
-<p>On Windows, if OSGeo4W GRASS is being used, the R session must be started in
-the OSGeo4W shell. If not, the non-standard placing of files and of
-environment variables confuses the function. If <code>toupper(gisBase)</code>
-contains "OSGEO4W64/APPS/GRASS" or "OSGEO4W/APPS/GRASS" (and
-after converting "\" to "/"), but the environment variable
-<code>OSGEO4W_ROOT</code> is not defined, <code>initGRASS()</code> will exit with an
-error before confusion leads to further errors. For further details, see
+<p>On Windows, GRASS installed with OSGeo4W or with the QGIS standalone
+installer can be used from any R session, such as R in RStudio; R does not
+need to be started from the OSGeo4W shell. If <code>gisBase</code> is in such an
+installation (<code>&lt;root&gt;/apps/grass/grassXY</code>, with <code>&lt;root&gt;/bin/o4w_env.bat</code>)
+and the environment variable <code>OSGEO4W_ROOT</code> is not set, <code>initGRASS()</code> runs
+<code>o4w_env.bat</code> and the GRASS <code>etc/env.bat</code>, as the OSGeo4W shell and the
+GRASS start-up batch file do, and copies the resulting environment
+variables into the R session. <code>PATH</code> is not replaced: the directories inside
+the installation are put in front of the existing entries. These variables
+include <code>PROJ_DATA</code>, which may affect other packages that use PROJ, such as
+<span class="pkg">sf</span> and <span class="pkg">terra</span>, in the same R session. If <code>OSGEO4W_ROOT</code> is
+already set, for example because R was started from the OSGeo4W shell, the
+environment is used as it is. For background, see
 <a href="https://github.com/osgeo/rgrass/issues/16" class="external-link">https://github.com/osgeo/rgrass/issues/16</a> and
-<a href="https://github.com/osgeo/rgrass/issues/16" class="external-link">https://github.com/osgeo/rgrass/issues/16</a>.</p>
-<p>The same restriction applies to use of GRASS with QGIS Windows standalone
-installations, which may be used with <code>initGRASS</code> only if the R session
-is started from the OSGeo4W shell shipped as part of the standalone installer
-(see <a href="https://github.com/osgeo/rgrass/issues/87" class="external-link">https://github.com/osgeo/rgrass/issues/87</a>). The function will
-exit with an error if R was not started from the QGIS OSGeo4W shell before
-confusion leads to further errors.</p>
+<a href="https://github.com/osgeo/rgrass/issues/87" class="external-link">https://github.com/osgeo/rgrass/issues/87</a>.</p>
 <p>The locking functions are used internally, but are exposed for experienced
 R/GRASS scripters needing to use the GRASS module "g.mapset" through
 <code>initGRASS</code> in an existing GRASS location. In particular,
@@ -180,9 +180,10 @@ directory for the working session.</p></dd>
 
 
 <dt id="arg-addon-base">addon_base<a class="anchor" aria-label="anchor" href="#arg-addon-base"></a></dt>
-<dd><p>if missing, assumed to be "$HOME/.grass7/addons" on
-Unix-like platforms, on MS Windows "\<!-- %APPDATA\\%\GRASS7\addons", -->
-and checked for existence.</p></dd>
+<dd><p>if missing, assumed to be "$HOME/.grassN/addons" on
+Linux and other Unix-like platforms, "$HOME/Library/GRASS/N.M/Addons" on
+macOS, and "\<!-- %APPDATA\\%\GRASSN\addons" on MS Windows, where N.M is the -->
+GRASS version; checked for existence.</p></dd>
 
 
 <dt id="arg-location">location<a class="anchor" aria-label="anchor" href="#arg-location"></a></dt>
@@ -299,10 +300,10 @@ declare –interface-description output as UTF-8 without ensuring that it is.</p
 <span class="r-out co"><span class="r-pr">#&gt;</span>    0%   3%   6%  10%  13%  16%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> SpatRaster read into GRASS using r.in.gdal from file</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  +----------------------------------------------------------------------------+</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  | Map:      elev                           Date: Sat Dec 19 03:55:10 2026    |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  | Mapset:   file1fa976c140d5               Login of Creator: runner          |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  | Location: file1fa9777962e6                                                 |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  | DataBase: /tmp/grass7-runner-8099/Rtmp1Qtcb9                               |</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  | Map:      elev                           Date: Sat Dec 19 06:34:07 2026    |</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  | Mapset:   file20465c5618d2               Login of Creator: runner          |</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  | Location: file2046450b16ab                                                 |</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  | DataBase: /tmp/grass7-runner-8257/RtmpOz0spX                               |</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  | Title:                                                                     |</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  | Timestamp: none                                                            |</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  |----------------------------------------------------------------------------|</span>
@@ -352,21 +353,21 @@ declare –interface-description output as UTF-8 without ensuring that it is.</p
 <span class="r-out co"><span class="r-pr">#&gt;</span> Exporting raster data to RRASTER format...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> r.out.gdal complete. File</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/tmp/grass7-runner-8099/Rtmp1Qtcb9/file1fa9380c2063.grd&gt; created.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/tmp/grass7-runner-8257/RtmpOz0spX/file20461eb18cc0.grd&gt; created.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Checking GDAL data type and nodata value...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Using GDAL data type &lt;Float32&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Exporting raster data to RRASTER format...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> r.out.gdal complete. File</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/tmp/grass7-runner-8099/Rtmp1Qtcb9/file1fa913e660de.grd&gt; created.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/tmp/grass7-runner-8257/RtmpOz0spX/file204612afabfa.grd&gt; created.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Checking GDAL data type and nodata value...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Using GDAL data type &lt;Float32&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Exporting raster data to RRASTER format...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> r.out.gdal complete. File</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/tmp/grass7-runner-8099/Rtmp1Qtcb9/file1fa96a236d67.grd&gt; created.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/tmp/grass7-runner-8257/RtmpOz0spX/file20467dec9966.grd&gt; created.</span>
 <span class="r-plt img"><img src="initGRASS-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Restore the original GRASS session</span></span></span>
