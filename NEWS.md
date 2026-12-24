@@ -2,6 +2,8 @@
 
 - On Windows, `initGRASS()` can use GRASS installed with OSGeo4W or with the QGIS standalone installer from any R session, such as R in RStudio, instead of only from the OSGeo4W shell. When `OSGEO4W_ROOT` is not set, it runs the installation's `o4w_env.bat` and GRASS `etc/env.bat` and copies the resulting environment into the R session.
 
+- On macOS, `initGRASS()` finds add-ons installed with GRASS 8.5 and later, which moved the default add-ons directory to `~/Library/GRASS/GRASS8/Addons8.5` (with the version in use in place of `8` and `8.5`).
+
 # **rgrass** version 0.5-3 (2025-07-09)
 
 - allow tests to run (or fail gracefully) when internet resources are not available for downloading the GRASS example database

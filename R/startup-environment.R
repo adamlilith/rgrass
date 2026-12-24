@@ -50,6 +50,29 @@ set_path_variable <- function(variable_name, install_path) {
   invisible(Sys.getenv(variable_name))
 }
 
+#' Get the default GRASS add-ons directory on macOS
+#'
+#' GRASS 8.5 moved this directory from `~/Library/GRASS/N.M/Addons` to
+#' `~/Library/GRASS/GRASSN/AddonsN.M`, where N.M is the GRASS version.
+#'
+#' @param gv Cumulative GRASS version strings returned by `grass_version()`.
+#'
+#' @returns The path to the directory, which may not exist.
+#' @keywords internal
+macos_addons_path <- function(gv) {
+  grass_library <- file.path(Sys.getenv("HOME"), "Library", "GRASS")
+
+  if (numeric_version(gv$major_minor) >= "8.5") {
+    file.path(
+      grass_library,
+      paste0("GRASS", gv$major),
+      paste0("Addons", gv$major_minor)
+    )
+  } else {
+    file.path(grass_library, gv$major_minor, "Addons")
+  }
+}
+
 #' Set the path to GRASS add-ons directory
 #'
 #' @param addon_base path to the GRASS addons directory
@@ -62,7 +85,7 @@ set_addons_path <- function(addon_base = NULL, gv) {
     addon_base <- if (.Platform$OS.type == "windows") {
       file.path(Sys.getenv("APPDATA"), paste0("GRASS", gv$major), "addons")
     } else if (Sys.info()[["sysname"]] == "Darwin") {
-      file.path(Sys.getenv("HOME"), "Library", "GRASS", gv$major_minor, "Addons")
+      macos_addons_path(gv)
     } else {
       file.path(Sys.getenv("HOME"), paste0(".grass", gv$major), "addons")
     }
