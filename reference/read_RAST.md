@@ -199,7 +199,7 @@ if (require("terra", quietly = TRUE)) {
 #> resolution  : 500, 500  (x, y)
 #> extent      : 120000, 935000, 10000, 320000  (xmin, xmax, ymin, ymax)
 #> coord. ref. : +proj=lcc +lat_0=33.75 +lon_0=-79 +lat_1=36.1666666666667 +lat_2=34.3333333333333 +x_0=609601.22 +y_0=0 +ellps=GRS80 +units=m +no_defs
-#> source      : file2080183af7df.grd
+#> source      : file1f811c6fc6fb.grd
 #> categories  : label
 #> name        : label
 #> min value   :     0
@@ -302,7 +302,7 @@ if (require("sp", quietly = TRUE)) {
 
 #> SpatialGridDataFrame read into GRASS using r.in.bin
 #>  +----------------------------------------------------------------------------+
-#>  | Map:      sqdemSP                        Date: Wed Dec 23 05:49:30 2026    |
+#>  | Map:      sqdemSP                        Date: Thu Dec 24 22:20:14 2026    |
 #>  | Mapset:   RGRASS_EXAMPLES                Login of Creator: runner          |
 #>  | Location: nc_basic_spm_grass7                                              |
 #>  | DataBase: /tmp/grassdb                                                     |
@@ -332,9 +332,9 @@ if (require("sp", quietly = TRUE)) {
 #>  +----------------------------------------------------------------------------+
 #> 
 #>    user  system elapsed 
-#>   0.894   0.438   0.884 
+#>   0.856   0.355   0.867 
 #>    user  system elapsed 
-#>   0.806   0.664   0.680 
+#>   0.713   0.586   0.586 
 #> [1] "sqdemSP"   "elevation"
 #> [1] "sqdemSP_RGRASS_EXAMPLES" "elevation_PERMANENT"    
 #> 1 48

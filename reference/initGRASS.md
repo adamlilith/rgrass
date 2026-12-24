@@ -90,8 +90,9 @@ remove_GISRC()
 - addon_base:
 
   if missing, assumed to be "\$HOME/.grassN/addons" on Linux and other
-  Unix-like platforms, "\$HOME/Library/GRASS/N.M/Addons" on macOS, and
-  "\\ GRASS version; checked for existence.
+  Unix-like platforms, "\$HOME/Library/GRASS/GRASSN/AddonsN.M" on macOS
+  ("\$HOME/Library/GRASS/N.M/Addons" before GRASS 8.5), and "\\ GRASS
+  version; checked for existence.
 
 - location:
 
@@ -208,10 +209,10 @@ if (run) {
 #>    0%   3%   6%  10%  13%  16%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%
 #> SpatRaster read into GRASS using r.in.gdal from file
 #>  +----------------------------------------------------------------------------+
-#>  | Map:      elev                           Date: Wed Dec 23 05:49:24 2026    |
-#>  | Mapset:   file20803c3315d                Login of Creator: runner          |
-#>  | Location: file20804cd302ff                                                 |
-#>  | DataBase: /tmp/grass7-runner-8315/RtmpW4MMuQ                               |
+#>  | Map:      elev                           Date: Thu Dec 24 22:20:09 2026    |
+#>  | Mapset:   file1f812d9339d7               Login of Creator: runner          |
+#>  | Location: file1f815b093681                                                 |
+#>  | DataBase: /tmp/grass7-runner-8060/RtmpoBSccp                               |
 #>  | Title:                                                                     |
 #>  | Timestamp: none                                                            |
 #>  |----------------------------------------------------------------------------|
@@ -261,21 +262,21 @@ if (run) {
 #> Exporting raster data to RRASTER format...
 #>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%
 #> r.out.gdal complete. File
-#> </tmp/grass7-runner-8315/RtmpW4MMuQ/file20807af5c4a2.grd> created.
+#> </tmp/grass7-runner-8060/RtmpoBSccp/file1f81151d35bf.grd> created.
 #> Checking GDAL data type and nodata value...
 #>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%
 #> Using GDAL data type <Float32>
 #> Exporting raster data to RRASTER format...
 #>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%
 #> r.out.gdal complete. File
-#> </tmp/grass7-runner-8315/RtmpW4MMuQ/file20801d87b571.grd> created.
+#> </tmp/grass7-runner-8060/RtmpoBSccp/file1f814193926c.grd> created.
 #> Checking GDAL data type and nodata value...
 #>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%
 #> Using GDAL data type <Float32>
 #> Exporting raster data to RRASTER format...
 #>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%
 #> r.out.gdal complete. File
-#> </tmp/grass7-runner-8315/RtmpW4MMuQ/file2080272ceb1b.grd> created.
+#> </tmp/grass7-runner-8060/RtmpoBSccp/file1f81197b86ee.grd> created.
 
 
 # Restore the original GRASS session
