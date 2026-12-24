@@ -56,6 +56,29 @@ test_that("set_path_variable compares complete path entries", {
   expect_identical(Sys.getenv(variable), expected)
 })
 
+test_that("macos_addons_path uses the directory of each GRASS version", {
+  withr::local_envvar(HOME = "/Users/test")
+
+  expect_identical(
+    macos_addons_path(gv = list(major = "7", major_minor = "7.8")),
+    "/Users/test/Library/GRASS/7.8/Addons"
+  )
+  expect_identical(
+    macos_addons_path(gv = list(major = "8", major_minor = "8.4")),
+    "/Users/test/Library/GRASS/8.4/Addons"
+  )
+
+  # GRASS 8.5 moved the directory.
+  expect_identical(
+    macos_addons_path(gv = list(major = "8", major_minor = "8.5")),
+    "/Users/test/Library/GRASS/GRASS8/Addons8.5"
+  )
+  expect_identical(
+    macos_addons_path(gv = list(major = "8", major_minor = "8.6")),
+    "/Users/test/Library/GRASS/GRASS8/Addons8.6"
+  )
+})
+
 test_that("set_addons_path configures a custom add-on directory", {
   addon_base <- tempfile("grass-addons-")
   dir.create(addon_base)

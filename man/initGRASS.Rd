@@ -52,8 +52,10 @@ define the \code{DEFAULT_WIND} of the temporary location.}
 directory for the working session.}
 
 \item{addon_base}{if missing, assumed to be "$HOME/.grassN/addons" on
-Linux and other Unix-like platforms, "$HOME/Library/GRASS/N.M/Addons" on
-macOS, and "\\%APPDATA\\%\GRASSN\addons" on MS Windows, where N.M is the
+Linux and other Unix-like platforms,
+"$HOME/Library/GRASS/GRASSN/AddonsN.M" on macOS
+("$HOME/Library/GRASS/N.M/Addons" before GRASS 8.5), and
+"\\%APPDATA\\%\GRASSN\addons" on MS Windows, where N.M is the
 GRASS version; checked for existence.}
 
 \item{location}{if missing, \code{basename(tempfile())} will be used; GRASS
