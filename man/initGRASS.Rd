@@ -72,9 +72,10 @@ normalized. The argument name is retained for compatibility, but path
 normalization is performed by R and no longer invokes \code{g.dirseps.exe}.
 Ignored on other platforms.}
 
-\item{pid}{default \code{as.integer(round(runif(1, 1, 1000)))}, integer used
-to identify GIS_LOCK; the value here is arbitrary, but probably should be
-set correctly.}
+\item{pid}{default \code{Sys.getpid()}, the process ID of the current R session;
+integer used to identify GIS_LOCK. GRASS refuses to switch to a mapset that
+was locked by a process that is still running, so this should not be the ID
+of an unrelated process.}
 
 \item{remove_GISRC}{default FALSE; if TRUE, attempt to unlink the temporary
 file named in the "GISRC" environment variable when the R session

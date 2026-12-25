@@ -113,6 +113,44 @@ test_that("write_gisrc protects an existing file", {
   )
 })
 
+test_that("unlock_mapset only removes locks made by this R process", {
+  gisDbase <- withr::local_tempdir()
+  gisrc <- withr::local_tempfile()
+  withr::local_envvar(GISRC = gisrc)
+  dir.create(file.path(gisDbase, "location1", "user1"), recursive = TRUE)
+  lockfile <- file.path(gisDbase, "location1", "user1", ".gislock")
+
+  # no GISRC file
+  expect_false(unlock_mapset())
+
+  # incomplete GISRC file
+  writeLines(paste("GISDBASE:", gisDbase), gisrc)
+  expect_false(unlock_mapset())
+
+  # no lock
+  writeLines(
+    c(
+      paste("GISDBASE:", gisDbase),
+      "LOCATION_NAME: location1",
+      "MAPSET: user1"
+    ),
+    gisrc
+  )
+  expect_false(unlock_mapset())
+
+  # locked by another process, and an empty lock file
+  writeBin(Sys.getpid() + 1L, lockfile)
+  expect_false(unlock_mapset())
+  file.create(lockfile)
+  expect_false(unlock_mapset())
+  expect_true(file.exists(lockfile))
+
+  # locked by this process
+  writeBin(Sys.getpid(), lockfile)
+  expect_true(unlock_mapset())
+  expect_false(file.exists(lockfile))
+})
+
 test_that("Python setup preserves an existing executable", {
   withr::local_envvar(GRASS_PYTHON = "/custom/python")
 
