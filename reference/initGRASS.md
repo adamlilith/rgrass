@@ -118,9 +118,11 @@ remove_GISRC()
 
 - pid:
 
-  default `as.integer(round(runif(1, 1, 1000)))`, integer used to
-  identify GIS_LOCK; the value here is arbitrary, but probably should be
-  set correctly.
+  default [`Sys.getpid()`](https://rdrr.io/r/base/Sys.getpid.html), the
+  process ID of the current R session; integer used to identify
+  GIS_LOCK. GRASS refuses to switch to a mapset that was locked by a
+  process that is still running, so this should not be the ID of an
+  unrelated process.
 
 - remove_GISRC:
 
@@ -209,10 +211,10 @@ if (run) {
 #>    0%   3%   6%  10%  13%  16%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%
 #> SpatRaster read into GRASS using r.in.gdal from file
 #>  +----------------------------------------------------------------------------+
-#>  | Map:      elev                           Date: Thu Dec 24 22:20:09 2026    |
-#>  | Mapset:   file1f812d9339d7               Login of Creator: runner          |
-#>  | Location: file1f815b093681                                                 |
-#>  | DataBase: /tmp/grass7-runner-8060/RtmpoBSccp                               |
+#>  | Map:      elev                           Date: Fri Dec 25 05:47:14 2026    |
+#>  | Mapset:   file1f7552454f61               Login of Creator: runner          |
+#>  | Location: file1f7563d631eb                                                 |
+#>  | DataBase: /tmp/grass7-runner-8048/Rtmp5MeNPJ                               |
 #>  | Title:                                                                     |
 #>  | Timestamp: none                                                            |
 #>  |----------------------------------------------------------------------------|
@@ -262,21 +264,21 @@ if (run) {
 #> Exporting raster data to RRASTER format...
 #>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%
 #> r.out.gdal complete. File
-#> </tmp/grass7-runner-8060/RtmpoBSccp/file1f81151d35bf.grd> created.
+#> </tmp/grass7-runner-8048/Rtmp5MeNPJ/file1f757db1dc4f.grd> created.
 #> Checking GDAL data type and nodata value...
 #>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%
 #> Using GDAL data type <Float32>
 #> Exporting raster data to RRASTER format...
 #>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%
 #> r.out.gdal complete. File
-#> </tmp/grass7-runner-8060/RtmpoBSccp/file1f814193926c.grd> created.
+#> </tmp/grass7-runner-8048/Rtmp5MeNPJ/file1f7563f958ef.grd> created.
 #> Checking GDAL data type and nodata value...
 #>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%
 #> Using GDAL data type <Float32>
 #> Exporting raster data to RRASTER format...
 #>    2%   5%   8%  11%  14%  17%  20%  23%  26%  30%  33%  36%  40%  43%  46%  50%  53%  56%  60%  63%  66%  70%  73%  76%  80%  83%  86%  90%  93%  96% 100%
 #> r.out.gdal complete. File
-#> </tmp/grass7-runner-8060/RtmpoBSccp/file1f81197b86ee.grd> created.
+#> </tmp/grass7-runner-8048/Rtmp5MeNPJ/file1f752c65ebfe.grd> created.
 
 
 # Restore the original GRASS session
