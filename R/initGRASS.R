@@ -81,9 +81,10 @@
 #'   normalized. The argument name is retained for compatibility, but path
 #'   normalization is performed by R and no longer invokes `g.dirseps.exe`.
 #'   Ignored on other platforms.
-#' @param pid default `as.integer(round(runif(1, 1, 1000)))`, integer used
-#'   to identify GIS_LOCK; the value here is arbitrary, but probably should be
-#'   set correctly.
+#' @param pid default `Sys.getpid()`, the process ID of the current R session;
+#'   integer used to identify GIS_LOCK. GRASS refuses to switch to a mapset that
+#'   was locked by a process that is still running, so this should not be the ID
+#'   of an unrelated process.
 #' @param remove_GISRC default FALSE; if TRUE, attempt to unlink the temporary
 #'   file named in the "GISRC" environment variable when the R session
 #'   terminates or when this package is unloaded.
@@ -97,7 +98,6 @@
 #' @return The function runs `gmeta6` before returning the current values
 #'   of the running GRASS session that it provides.
 #' @export
-#' @importFrom stats runif
 #' @importFrom methods getMethod
 #'
 #' @examples
@@ -206,7 +206,7 @@ initGRASS <- function(
   }
 
   # set PID if not provided
-  if (missing(pid)) pid <- round(runif(1, 1, 1000))
+  if (missing(pid)) pid <- Sys.getpid()
   pid <- as.integer(pid)
 
   stopifnot(
@@ -277,6 +277,9 @@ initGRASS <- function(
     stop(paste("Platform variant", platform, "not supported"))
   }
 
+  # the previous mapset can only be identified before GISRC is replaced
+  unlock_mapset()
+
   write_gisrc(
     gisDbase = gisDbase,
     location = location,
@@ -337,7 +340,7 @@ get.GIS_LOCK <- function() {
 #' @rdname initGRASS
 #' @export
 set.GIS_LOCK <- function(pid) {
-  if (missing(pid)) pid <- round(runif(1, 1, 1000))
+  if (missing(pid)) pid <- Sys.getpid()
   pid <- as.integer(pid)
   stopifnot(!is.na(pid))
   Sys.setenv(GIS_LOCK = pid)
@@ -382,6 +385,7 @@ ask_override <- function(msg, missing_override, envir) {
 remove_GISRC <- function() {
   if (get("INIT_USED", envir = .GRASS_CACHE) &&
     get("remove_GISRC", envir = .GRASS_CACHE)) {
+    unlock_mapset()
     gisrc <- Sys.getenv("GISRC")
     if (file.exists(gisrc)) unlink(gisrc)
     Sys.unsetenv("GISRC")

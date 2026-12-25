@@ -4,6 +4,10 @@
 
 - On macOS, `initGRASS()` finds add-ons installed with GRASS 8.5 and later, which moved the default add-ons directory to `~/Library/GRASS/GRASS8/Addons8.5` (with the version in use in place of `8` and `8.5`).
 
+- `initGRASS()` stores the projection code and zone of UTM coordinate reference systems when `SG` is used to create a project. Previously, GRASS refused to import data in the same UTM zone, for example with `write_RAST()` and `write_VECT()`, because the coordinate reference system did not appear to match. Projects made with earlier versions are not changed.
+
+- On Linux and macOS, returning to a mapset used earlier in the same R session no longer sometimes fails with "There appears to be an active GRASS session in selected mapset". The default `pid` in `initGRASS()` and `set.GIS_LOCK()` is now the process ID of the R session instead of a random number, and `initGRASS()` and `remove_GISRC()` unlock the mapset that the R session leaves. While an R session has a mapset locked, GRASS now reliably refuses to let `g.mapset` switch to it from another process.
+
 # **rgrass** version 0.5-3 (2025-07-09)
 
 - allow tests to run (or fail gracefully) when internet resources are not available for downloading the GRASS example database

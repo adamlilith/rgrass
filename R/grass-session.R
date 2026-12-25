@@ -122,6 +122,48 @@ write_gisrc <- function(
   invisible(gisrc)
 }
 
+#' Unlock the active mapset if it was locked by this R process
+#'
+#' The GRASS module `g.mapset` locks the mapset that it opens and unlocks the one
+#' that it leaves. Starting another session with [initGRASS()] does not unlock
+#' the mapset that was active, and GRASS would refuse to return to it while this
+#' R process is running. Locks made by other processes, such as a GRASS shell
+#' from which R was started, are kept.
+#'
+#' The mapset is read from the GISRC file because `g.mapset` does not update the
+#' environment variables that [unlink_.gislock()] uses.
+#'
+#' @returns `TRUE` if a lock was removed and `FALSE` otherwise, invisibly.
+#' @keywords internal
+unlock_mapset <- function() {
+  gisrc <- Sys.getenv("GISRC")
+  if (!file.exists(gisrc)) {
+    return(invisible(FALSE))
+  }
+
+  settings <- readLines(gisrc, warn = FALSE)
+  keys <- c("GISDBASE", "LOCATION_NAME", "MAPSET")
+  values <- sub(
+    "^[^:]*: *", "",
+    settings[match(keys, sub(":.*$", "", settings))]
+  )
+  if (anyNA(values)) {
+    return(invisible(FALSE))
+  }
+
+  lockfile <- file.path(values[1], values[2], values[3], ".gislock")
+  if (!file.exists(lockfile)) {
+    return(invisible(FALSE))
+  }
+
+  lock_pid <- readBin(lockfile, what = "integer", n = 1)
+  if (!identical(lock_pid, Sys.getpid())) {
+    return(invisible(FALSE))
+  }
+
+  invisible(unlink(lockfile) == 0)
+}
+
 #' Set the Python executable used by GRASS
 #'
 #' Preserves an existing `GRASS_PYTHON` setting, selects the Python executable
@@ -316,6 +358,18 @@ write_wind <- function(loc_path, mapset, SG = NULL, ignore.stderr) {
       ignore.stderr = ignore.stderr,
       intern = TRUE
     )
+
+    # g.proj writes the projection and UTM zone codes to the PERMANENT mapset,
+    # but the saved region and the region of `mapset` still have the placeholders
+    # written above. Leaving them would make GRASS reject data in the same UTM
+    # zone as a mismatch.
+    codes <- grep("^(proj|zone):", readLines(pfile), value = TRUE)
+    input_wind <- file.path(loc_path, mapset, "windows", "input")
+    for (wind in c(input_wind, mapset_wind)) {
+      region <- readLines(wind)
+      is_code <- grepl("^(proj|zone):", region)
+      writeLines(c(codes, region[!is_code]), con = wind)
+    }
 
     execGRASS(
       "g.region",

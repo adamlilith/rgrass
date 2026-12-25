@@ -91,6 +91,7 @@
 .onUnload <- function(lib, pkg) {
   # unset the GISRC environment variable and remove gisrc file
   if (get("INIT_USED", envir = .GRASS_CACHE)) {
+    unlock_mapset()
     if (get("remove_GISRC", envir = .GRASS_CACHE)) {
       gisrc <- Sys.getenv("GISRC")
       if (file.exists(gisrc)) unlink(gisrc)
